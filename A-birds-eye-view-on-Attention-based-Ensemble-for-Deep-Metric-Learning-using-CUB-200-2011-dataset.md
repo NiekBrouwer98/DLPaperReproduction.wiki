@@ -1,7 +1,7 @@
 In this article, we will elaborate on the paper [Attention-based Ensemble for Deep Metric Learning](https://arxiv.org/abs/1804.00382). This paper combines an excessive set of Deep Learning techniques to outperform other metric learning methods to achieve state-of-the-art performance in a variety of datasets. In this article, we are in particular interested in the ABE-8 performance on the CUB-200-2011 dataset. This dataset is made up of a variety of bird species.
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/67121114/162009825-63c7b07c-bf25-4c34-b804-21699efadd17.png" />
+  <img src="https://miro.medium.com/max/1400/1*314bOHqAyFeX_IYSLsuxug.png" width="30%" height="30%"/>
 </p>
 
 ## Problem description
