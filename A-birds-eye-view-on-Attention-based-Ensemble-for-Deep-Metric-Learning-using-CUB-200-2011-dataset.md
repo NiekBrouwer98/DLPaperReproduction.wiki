@@ -22,9 +22,10 @@ In attention-based learning, each individual learner is called a 'head'. In the 
 </p>
 
 
-## Architecture
 
-### Dataset
+
+## Architecture
+Each of the individual 8 embedding functions $ m \in M $ is now denoted as $B_m(x) = G(S(x) \dot A_m(S(x)))$
 
 ### Loss function
 
