@@ -28,6 +28,7 @@ In attention-based learning, each individual learner is called a 'head'. In the 
 Each of the individual 8 embedding functions $ m \in M $ is now denoted as $B_m(x) = G(S(x) \dot A_m(S(x)))$
 
 ### Loss function
+The loss is regularized using a divergence term, making sure the different heads are indeed different.
 
 ## Experiment
 
