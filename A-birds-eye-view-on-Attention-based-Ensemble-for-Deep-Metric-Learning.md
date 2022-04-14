@@ -140,5 +140,17 @@ Furthermore, the losses on the training and validation set indicate that we were
 ## Final thoughts
 We posed the problem of classifying different bird species. We saw that to solve this fine-grained visual categorization task, we need to go beyond the basics of Deep Learning and use an ensemble of individual diverging ensemble functions using deep metric learning. Although we, the authors of this blog post, started the journey of deep learning only two months ago, we are excited to see that we were able to come up with a sensible implementation for this demanding paper. We challenge everyone with a limited amount of Deep Learning knowledge to take up the same challenge and run into the same pitfalls as we did. We hope this blog post eases the road towards implementing a sensible replication of the paper and we are open to discussing the limitations of our work. May you be able to run our implementation for a longer amount of time on the full dataset, we are delighted to hear the results.
 
+
+
+
+
+
+
+
+
+
+
+
+
 ##### About us
 Niek, Tibbe and Joost are first years master's students at the Delft University of technology. Niek and Joost pursue a degree in Computer Science and Tibbe Persues a degree in Robotics. As part of their introductory course in Deep Learning, they have replicated the attention-based ensemble model for deep metric learning paper by Kim et al.
