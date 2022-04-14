@@ -11,11 +11,10 @@ The goal of our study is to classify a picture of a bird in one of the two hundr
 To explain the method used, we will break down the three parts of the title: 
 (1) Attention-based, (2) Ensemble and (3) Deep metric learning. 
 
-As mentioned in the introduction, we assume you are familiar with attention-based learning. But what now is meant with metric learning? In mathematics, a **metric** is referred to as a non-negative function d() between two points. For points, x, y and z, this metric function should satisfy the following three properties
+As mentioned in the introduction, we assume you are familiar with attention-based learning. But what now is meant with metric learning? In mathematics, a **metric** is referred to as a non-negative function d(), measuring the 'distance' between two points. For points, x, y, and z, this metric function should satisfy the following three properties 
+
 ![image](https://user-images.githubusercontent.com/67121114/163335990-ae3a5d22-8355-433f-8e8c-5ef6e827fe3d.png)
 
-
-This metric function can be seen as measuring the 'distance' between the two points  **y_i** and **y_j**. This distance function is chosen before training we are flexible in choosing a distance function ourself. To put some extra emphasize, we are not **learning** distance function, but **choose** this function. 
 Examples of metrics are for instance 
 
 the Euclidean metric 
@@ -26,12 +25,8 @@ or the Discrete metric
 
 ![image](https://user-images.githubusercontent.com/67121114/162471029-633fb2e3-9f65-4475-8133-62d19605f53a.png)
 
+A natural question that arises now, is how to measure the distance between images? This is where the embedding function comes in. The goal of deep metric learning is namely to find an embedding function f: X → Y, that maps samples x from a data space X to a feature embedding space Y. Here our data space X consists of the bird images. Our objective now is to an embedding function f such that f(x_i) and f(x_j) are closer in some metric d() if and only if x_i and x_j are semantically similar. The basic idea is then that if we feed two images of the same species to the embedding function, the outputs of the functions will be similar, measured using metric function d(). On the contrary, when two images of different bird species are fed to the embedding function, the 
 
-Before elaborating on the three parts, let us start by looking at the definition of a **feature embedding**. Feature embedding aims to learn a low-dimensional vector representation for each image to preserve the information in its features. The basic idea is then that if we feed two similar images into the network, the output of the function will be small, whereas the result of two dissimilar images should be large. In measuring what 'small' and 'large' would be, the 'metric learning' part comes in.
-
-
-
-If we call the feature embedding function **f()**, our goal is now to obtain a feature embedding function such that when putting in two pictures of the same class, the outputs of functions **f(x_i)**  and **f(x_j)** are close together, measured using our predefined distance metric d(). On the contrary, when putting in two pictures of a different class, the distance metric d() between **f(x_i)** and **f(x_j)** should be large, indicating the images are of a different type. Deep Metric Learning attempt on using Neural Networks to learn this feature embeddings function **f()** in a way that reduces the distance d() between feature vectors corresponding to objects belonging to the same class and increases the distance between the feature vectors corresponding to different classes.
 
 <p align="center">
   <img src="https://miro.medium.com/max/1400/1*314bOHqAyFeX_IYSLsuxug.png" width="30%" height="30%" />
