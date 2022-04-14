@@ -73,10 +73,10 @@ The original authors of the paper managed to obtain the following scores
 We on the other hand, obtained the following scores
 
 | Recall@1 | Recall@2  | Recall@4  | Recall@8 |
-| --------------- | --------------- | --------------- |
-| 0.3694 | 0.4072 | 0.4556 |  0.5128 |
+| --------------- | --------------- | --------------- | --------------- |
+| 0.3694          | 0.4072          | 0.4556 |  0.5128 | 
 
-| Column 1 Header | Column 2 Header | Column 3 Header |
+| Recall@1 | Column 2 Header | Column 3 Header |
 | --------------- | --------------- | --------------- |
 | Row 1 Column 1 | Row 1 Column 2 | Row 1 Column 3 |
 
