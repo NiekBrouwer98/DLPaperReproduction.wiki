@@ -63,23 +63,19 @@ Now we are comfortable with splitting up embedding functions, let's see how the 
 </p>
 
 ### How about loss?
-Now that we have defined a feature embedding function for each individual learner, namely 
+Now that we have defined a feature embedding function for each individual learner
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/67121114/163363397-8d6c9995-eb08-4892-9375-4aaf94786405.png" />
 </p>
 
-and a way to combine the individual embedding functions to come to a combined metric (where we can can replace f_m by b_m), namely
+and a way to combine the individual embedding functions to come to a combined metric (where we can replace f_m by b_m)
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/67121114/163341765-814145cf-aab1-4532-8b66-c1872376297b.png" />
 </p>
 
-
- way to embed our images to a feature vector and calculate the metric distance between two vectors, it is time to define a loss function
-
-Given we have trained eight different metric learners f_1(),...,f_8(), we can now define the ensemble metric learner d_{ensemble}, given by 
-d_{ensemble}(f_1,...,f_8)(x_i, x_j) = \frac{1}{8}\sum_{m = i}^{8}d(f_m(x_i), f_m(x_j))
+It is time to take a look at the loss function. As the construction of the individual learners was already demanding, we will not go into depth regarding the constructed loss function. 
 
 
 ## Architecture
