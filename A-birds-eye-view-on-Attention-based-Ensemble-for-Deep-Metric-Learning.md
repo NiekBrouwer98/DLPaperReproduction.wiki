@@ -52,11 +52,11 @@ After having trained each of the eight embedding functions, the ensembled metric
   <img src="https://user-images.githubusercontent.com/67121114/163341765-814145cf-aab1-4532-8b66-c1872376297b.png" />
 </p>
 
-To take it one step further, an embedding function f() can be split up into two different functions s() and g(). Instead of one embedding function mapping from X → Y, we define a spatial feature extractor s: X → Z and a global feature extractor Z → Y. The combined embedding function, which can be seen in similair fashion as f(), will be denoted b(). This embedding function will now be b(m) = g(s(x)), which would still be a mapping from X → Y. 
+To take it one step further, an embedding function f() can be split up into two different functions s() and g(). Instead of one embedding function mapping from X → Y, we define a spatial feature extractor s: X → Z and a global feature extractor Z → Y. The combined embedding function, which can be seen in similair fashion as f(), will be denoted as b(). This embedding function will now be b(m) = g(s(x)), which would still be a mapping from X → Y. 
 
 The thought behind splitting up the embedding function into multiple parts is that we can now look at a way to implement the method of multiple learners. For instance, we can choose multiple embedding functions b_m(s) by either taking different global embedding functions g_m(x) with the same spatial embedding function, resulting in embedding functions b_m(x) = g_m(s(x)), or we can choose to take different spatial embedding functions s_m(x) with the same global embedding function, resulting in embedding functions b_m(x) = g(s_m(x)). If we focus on the latter case, we would like each s_m to attend to another diverse aspect of the data x in X. 
 
-Now we are comfortable with splitting up embedding functions, let's see how the authors split up their embedding functions. The authors choose to introduce another embedding function a: Z → Z. The authors refer to this module as the attention module and made it each learner's unique module. This results in the final combined embedding function b_m being equal to
+Now we are comfortable with splitting up embedding functions, let's see how the authors split up their embedding functions. The authors choose to introduce another embedding function: Z → Z. The authors refer to this module as the attention module and made it each learner's unique module. This results in the final combined embedding function b_m being equal to
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/67121114/163363397-8d6c9995-eb08-4892-9375-4aaf94786405.png" />
