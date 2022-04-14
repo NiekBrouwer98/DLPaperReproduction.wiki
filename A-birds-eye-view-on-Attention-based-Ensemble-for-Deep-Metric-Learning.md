@@ -62,7 +62,7 @@ Now we are comfortable with splitting up embedding functions, let's see how the 
   <img src="https://user-images.githubusercontent.com/67121114/163363397-8d6c9995-eb08-4892-9375-4aaf94786405.png" />
 </p>
 
-This model can visually be described as follows:
+This full ensemble learner can visually be described as follows:
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/67121114/163375704-9a0a99a2-721b-4f84-b48b-c0ee7d685622.png" />
@@ -101,16 +101,21 @@ For preprocessing all training and testing images are scaled such that their lon
 For sampling mini-batches we first randomly sample 16 images and then add positive pairs for the first 8 images and negative pairs for the last 8 images, thus making the mini-batch size 32. In the paper of Kim et al., they use a mini-batch size of 64 but due to GPU memory limitations, we chose to use a mini-batch size of 32.
 
 ### GoogLeNet
-The architecture is based on the GoogLenet network. This architecture uses Inception modules that leverage feature detection at different scales through convolutions with different filters and reduced the computational cost of training an extensive network through dimensional reduction. The architecture was changed by introducing eight attention modules that all share a set of these inception layers (inception 4a to inception 4e). 
+The architecture is based on the GoogLeNet network. This architecture uses Inception modules that leverage feature detection at different scales through convolutions with different filters and reduced the computational cost of training an extensive network through dimensional reduction. The architecture was changed by introducing eight attention modules that all share a set of these inception layers (inception 4a to inception 4e). 
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/67121114/163378007-dff4380d-6beb-42fc-82d8-aea6953734c2.png" />
 </p>
 
-
+## Implementation details
+The code is structured in the following way. Trainmodel is the file which contains the main loop to train the model. First the model file is used to compose the structure of the network. In this file first an inception layer is made. Then the full network is made which makes use of the inception layer. The special thing here is that 5 inception layers (a4 until e4) are used for the attention across the eight attention heads.  The Sampler_excelfile is used to make the batches and do the preprocessing of the images. In this file the code is present to make the positive and negative pairs for the batches.  In the criterion file the loss is computed with the loss function. It returns a total loss which is the sum of both contrastive loss and divergent loss. After each training epoch the model is validated on a validation set. If the performance on this dataset improves the model is saved. 
+In the TestModel file the trained model is used to evaluate the performance on an unseen test set. It returns performance in terms of Recall@K. 
+To obtain a Recall@K score, the feature embedding for each of the test images is computed. Based on the obtained feature embeddings, the top K similar bird images (excluding the evaluated image) from the test set are retrieved. The recall at K score then equals 1 if at least one of the K retrieved images has the same label as the test image and 0 otherwise. To put it differently, if at least one of K images is of the same bird species, the Recall at K score equals 1.
 
 
 ## And what did we find?
+To evaluate the correctness of the ensemble model, the authors calculates the Recall@K for K = 1, 2, 4, and 8. 
+
 The original authors of the paper managed to obtain the following scores 
 
 | Recall@1 | Recall@2  | Recall@4  | Recall@8 |
