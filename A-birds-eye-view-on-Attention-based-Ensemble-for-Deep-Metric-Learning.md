@@ -67,18 +67,14 @@ _elaborate on python code_
 ## And what did we find?
 The original authors of the paper managed to obtain the following scores 
 
-| Recall@1 | Recall@2 | Recall@4 | Recall@8 |
-| -------------- | :--------- | ----------: | :----------: |
+| Recall@1 | Recall@2  | Recall@4  | Recall@8 |
+| --------------- | --------------- | --------------- | --------------- |
+| 70.6          | 79.8          | 86.9 |  92.2 | 
 
 We on the other hand, obtained the following scores
 
 | Recall@1 | Recall@2  | Recall@4  | Recall@8 |
 | --------------- | --------------- | --------------- | --------------- |
-| 0.3694          | 0.4072          | 0.4556 |  0.5128 | 
-
-| Recall@1 | Column 2 Header | Column 3 Header |
-| --------------- | --------------- | --------------- |
-| Row 1 Column 1 | Row 1 Column 2 | Row 1 Column 3 |
-
+| 37.0          | 40.72          | 45.56 |  51.28 | 
 
 ## Conclusion
