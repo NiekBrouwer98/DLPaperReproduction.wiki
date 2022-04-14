@@ -92,7 +92,7 @@ it is time to take a look at the loss function. The used loss criterion is the s
 
 Where the first part sums over the performance of each individual learning, and the second part equals the regularizing term.
 
-## Experiment
+## Setup
 Since pairs were constructed from the training dataset, the input sample size increased enormously. Due to computability limitations, it was not possible to train on the entire training set. Therefore it was decided to train on 5% of the data for 10 epochs. After each training epoch, the model was evaluated on a validation set with a similar size.
 
 
