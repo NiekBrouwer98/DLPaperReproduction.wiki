@@ -62,6 +62,15 @@ Now we are comfortable with splitting up embedding functions, let's see how the 
   <img src="https://user-images.githubusercontent.com/67121114/163363397-8d6c9995-eb08-4892-9375-4aaf94786405.png" />
 </p>
 
+This model can visually be described as follows:
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/67121114/163375704-9a0a99a2-721b-4f84-b48b-c0ee7d685622.png" />
+</p>
+
+
+During our reproduction study, the question was raised why the authors choose this specific setup for the combined embedding function. A satisfying answer was unfortunately not be found.
+
 ### How about loss?
 Now that we have defined a feature embedding function for each individual learner
 
@@ -75,18 +84,25 @@ and a way to combine the individual embedding functions to come to a combined me
   <img src="https://user-images.githubusercontent.com/67121114/163341765-814145cf-aab1-4532-8b66-c1872376297b.png" />
 </p>
 
-It is time to take a look at the loss function. As the construction of the individual learners was already demanding, we will not go into depth regarding the constructed loss function. 
+it is time to take a look at the loss function. The used loss criterion is the sum of the contrastive loss and the divergence loss. Contrastive loss takes the output of the network for a positive example and calculates its distance to an example of the same class and contrasts that with the distance to negative examples. This means that the loss is low if positive samples are encoded to similar representations and negative examples are encoded very different. The regularized divergence term was constructed to encourages each learner to attend to the different part of the input image by increasing the distance between the points embedded by the input image. The loss will therefore become .
 
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/67121114/163368779-5aee810f-8ddf-4277-8ff5-b2647d05a716.png" />
+</p>
 
-## Architecture
-Each of the individual 8 embedding functions $ m \in M $ is now denoted as 
-<img src="https://render.githubusercontent.com/render/math?math=B_m(x) = G(S(x) \dot A_m(S(x)))">
-
-__elaborate on loss function and feature extractors__
-
+Where the first part sums over the performance of each individual learning, and the second part equals the regularizing term.
 
 ## Experiment
+The architecture is based on the GoogLenet network. This architecture uses Inception modules which leverage feature detection at different scales through convolutions with different filters and reduced the computational cost of training an extensive network through dimensional reduction. The architecture was changed by introducing eight attention modules which all share a set of these inception layers (inception 4a to inception 4e). 
+
+### Preprocessing
+For preprocessing all training and testing images are scaled such that their longer side is 256, keeping the aspect ratio fixed, and padding the shorter side to get 256x256 images. During training, we used a random crop of 224x224. During testing, we use a center crop. 
+For sampling mini-batches we first randomly sample 16 images and then add positive pairs for the first 8 images and negative pairs for the last 8 images, thus making the mini-batch size 32. In the paper of Kim et al., they use a mini-batch size of 64 but due to GPU memory limitations, we chose to use a mini-batch size of 32.
+
+### GoogLeNet
 _elaborate on python code_
+
+
 
 ## And what did we find?
 The original authors of the paper managed to obtain the following scores 
