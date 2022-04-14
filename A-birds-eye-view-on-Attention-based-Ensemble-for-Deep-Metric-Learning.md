@@ -13,17 +13,22 @@ To explain the method used, we will break down the three parts of the title:
 
 As mentioned in the introduction, we assume you are familiar with attention-based learning. But what now is meant with metric learning? In mathematics, a **metric** is referred to as a non-negative function d(), measuring the 'distance' between two points. For points, x, y, and z, this metric function should satisfy the following three properties 
 
-![image](https://user-images.githubusercontent.com/67121114/163335990-ae3a5d22-8355-433f-8e8c-5ef6e827fe3d.png)
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/67121114/163335990-ae3a5d22-8355-433f-8e8c-5ef6e827fe3d.png" />
+</p>
 
 Examples of metrics are for instance 
 
 the Euclidean metric 
 
-![image](https://user-images.githubusercontent.com/67121114/162470950-5ff94754-2f36-45ba-82dc-a8906ce26104.png)
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/67121114/162470950-5ff94754-2f36-45ba-82dc-a8906ce26104.png" />
+</p>
 
 or the Discrete metric
-
-![image](https://user-images.githubusercontent.com/67121114/162471029-633fb2e3-9f65-4475-8133-62d19605f53a.png)
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/67121114/162471029-633fb2e3-9f65-4475-8133-62d19605f53a.png" />
+</p>
 
 A natural question that arises now, is how to measure the distance between images? This is where the embedding function comes in. The goal of deep metric learning is namely to find an embedding function f: X → Y, that maps samples x from a data space X to a feature embedding space Y. Here our data space X consists of the bird images. Our objective now is to an embedding function f such that f(x_i) and f(x_j) are closer in some metric d() if and only if x_i and x_j are semantically similar. The basic idea is then that if we feed two images of the same species to the embedding function, the outputs of the functions will be similar, measured using metric function d(). On the contrary, when two images of different bird species are fed to the embedding function, the outputs will be far apart, measured using the same metric function d().
 
@@ -42,19 +47,34 @@ Finally, for each of the individual metric learners, an Attention-based architec
 </p>
 
 After having trained each of the eight embedding functions, the ensembled metric function is defined simply by the average over individual learners.
-![image](https://user-images.githubusercontent.com/67121114/163341765-814145cf-aab1-4532-8b66-c1872376297b.png)
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/67121114/163341765-814145cf-aab1-4532-8b66-c1872376297b.png" />
+</p>
 
 To take it one step further, an embedding function f() can be split up into two different functions s() and g(). Instead of one embedding function mapping from X → Y, we define a spatial feature extractor s: X → Z and a global feature extractor Z → Y. The combined embedding function, which can be seen in similair fashion as f(), will be denoted b(). This embedding function will now be b(m) = g(s(x)), which would still be a mapping from X → Y. 
 
 The thought behind splitting up the embedding function into multiple parts is that we can now look at a way to implement the method of multiple learners. For instance, we can choose multiple embedding functions b_m(s) by either taking different global embedding functions g_m(x) with the same spatial embedding function, resulting in embedding functions b_m(x) = g_m(s(x)), or we can choose to take different spatial embedding functions s_m(x) with the same global embedding function, resulting in embedding functions b_m(x) = g(s_m(x)). If we focus on the latter case, we would like each s_m to attend to another diverse aspect of the data x in X. 
 
-Now we are comfortable with splitting up embedding functions, let's see how the authors split up their embedding functions. The authors choose to introduce another embedding function a: Z → Z. The authors refer to this module as the attention module and made it each learners unique module. This results in the final combined embedding function b_m being equal to
+Now we are comfortable with splitting up embedding functions, let's see how the authors split up their embedding functions. The authors choose to introduce another embedding function a: Z → Z. The authors refer to this module as the attention module and made it each learner's unique module. This results in the final combined embedding function b_m being equal to
 
-b_m(x) = g(s(x) ◦ a_m(s(x)))
-
+![image](https://user-images.githubusercontent.com/67121114/163363397-8d6c9995-eb08-4892-9375-4aaf94786405.png)
 
 ### How about loss?
-Now that we have defined a way to embed our images to a feature vector and calculate the metric distance between two vectors, it is time to define a loss function
+Now that we have defined a feature embedding function for each individual learner, namely 
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/67121114/163363397-8d6c9995-eb08-4892-9375-4aaf94786405.png" />
+</p>
+
+and a way to combine the individual embedding functions to come to a combined metric (where we can can replace f_m by b_m), namely
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/67121114/163363397-8d6c9995-eb08-4892-9375-4aaf94786405.png" />
+</p>
+
+
+ way to embed our images to a feature vector and calculate the metric distance between two vectors, it is time to define a loss function
 
 Given we have trained eight different metric learners f_1(),...,f_8(), we can now define the ensemble metric learner d_{ensemble}, given by 
 d_{ensemble}(f_1,...,f_8)(x_i, x_j) = \frac{1}{8}\sum_{m = i}^{8}d(f_m(x_i), f_m(x_j))
