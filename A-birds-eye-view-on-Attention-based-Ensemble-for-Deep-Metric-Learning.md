@@ -127,7 +127,10 @@ The poor results can be assigned to the fact we ran the experiment only on 5% of
 
 Furthermore, the losses on the training and validation set indicate that we were strongly overfitting on this 5% training data.
 
-![image](https://user-images.githubusercontent.com/67121114/163346035-b1c86147-5b7c-479b-9db8-c6c720cfcf81.png)
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/67121114/163378399-03d8e9fb-a4c8-4aee-be97-46a4f16218ff.png" />
+</p>
+
 
 ## Takeaways
 We posed the problem of classifying different bird species. We saw that to solve this fine-grained visual categorization task, we need to go beyond the basics of Deep Learning and use an ensemble of individual diverging ensemble functions using deep metric learning. Although we, the authors of this blog post, started the journey of deep learning only two months ago, we are excited to see that we were able to come up with a sensible implementation for this demanding paper. We challenge everyone with a limited amount of Deep Learning knowledge to take up the same challenge and run into the same pitfalls as we did. We hope this blog post eases the road towards implementing a sensible replication of the paper and we are open to discussing the limitations of our work. May you be able to run our implementation for a longer amount of time on the full dataset, we are delighted to hear the results.
