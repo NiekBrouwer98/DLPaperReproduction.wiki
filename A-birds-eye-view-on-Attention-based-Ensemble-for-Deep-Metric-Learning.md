@@ -25,7 +25,7 @@ or the Discrete metric
 
 ![image](https://user-images.githubusercontent.com/67121114/162471029-633fb2e3-9f65-4475-8133-62d19605f53a.png)
 
-A natural question that arises now, is how to measure the distance between images? This is where the embedding function comes in. The goal of deep metric learning is namely to find an embedding function f: X → Y, that maps samples x from a data space X to a feature embedding space Y. Here our data space X consists of the bird images. Our objective now is to an embedding function f such that f(x_i) and f(x_j) are closer in some metric d() if and only if x_i and x_j are semantically similar. The basic idea is then that if we feed two images of the same species to the embedding function, the outputs of the functions will be similar, measured using metric function d(). On the contrary, when two images of different bird species are fed to the embedding function, the 
+A natural question that arises now, is how to measure the distance between images? This is where the embedding function comes in. The goal of deep metric learning is namely to find an embedding function f: X → Y, that maps samples x from a data space X to a feature embedding space Y. Here our data space X consists of the bird images. Our objective now is to an embedding function f such that f(x_i) and f(x_j) are closer in some metric d() if and only if x_i and x_j are semantically similar. The basic idea is then that if we feed two images of the same species to the embedding function, the outputs of the functions will be similar, measured using metric function d(). On the contrary, when two images of different bird species are fed to the embedding function, the outputs will be far apart, measured using the same metric function d().
 
 
 <p align="center">
@@ -33,9 +33,13 @@ A natural question that arises now, is how to measure the distance between image
 </p>
 
 ## Onto feature learning
-In classifying the difference between a car and a bird, it is intuitive to think of a feature embedding function modeling features like wheels (high for cars, low for birds) and feathers (low for cars, high for birds), to distinguish between the both of them. In this research we used the [CUB-200-2011](http://www.vision.caltech.edu/visipedia/CUB-200-2011.html) dataset, providing 11,788 bird images consisting of 200 classes. Now the feature embedding function becomes less intuitive, as obvious features such as 'having feathers' are not enough to distinguish between different bird species, but instead the type of features have to be distinguished. The solution to this problem comes from the 'ensemble' part of the title. Ensemble learning can be seen as a technique to train multiple learners to get a combined model, which performs better than individual models. The key to success in ensemble learning is  high performance for individual learners as well as diversity among learners. With diversity among learners, we hint at different learners picking up different embedding features, for instance combining one learner which is well suited to distinguishing birds based on their beak together with a learner which is well suited in distinguishing birds based on their feature size.
+In classifying the difference between a cow and a bird, it is intuitive to think of a feature embedding function modeling features like wheels (high for cars, low for birds) and feathers (low for cars, high for birds), to distinguish between the both of them. In this research we used the [CUB-200-2011](http://www.vision.caltech.edu/visipedia/CUB-200-2011.html) dataset, providing 11,788 bird images consisting of 200 classes. Now the feature embedding function becomes less intuitive, as obvious features such as 'having feathers' are not enough to distinguish between different bird species, but instead the type of features have to be distinguished. The solution to this problem comes from the 'ensemble' part of the title. Ensemble learning can be seen as a technique to train multiple learners to get a combined model, which performs better than individual models. The key to success in ensemble learning is high performance for individual learners as well as diversity among learners. With diversity among learners, we hint at different learners picking up different embedding features, for instance combining one learner which is well suited to distinguishing birds based on their beak together with a learner which is well suited in distinguishing birds based on their feature size.
 
-Finally, for each of the individual metric learners, an Attention-based architecture is used. In attention-based learning, each individual learner is called a 'head'. In the implementation to follow, we will be using 8 different heads for our attention-based ensemble, which the authors refer to as ABE-8. An example of ABE-3, using only three heads instead of eight, can be found in the figure below.
+Finally, for each of the individual metric learners, an Attention-based architecture is used. Each of the individual embedding functions will be called a learner. In the implementation to follow, we will be using 8 different learners for our attention-based ensemble, which the authors refer to as ABE-8. An example of ABE-3, using only three heads instead of eight, can be found in the figure below.
+
+After having trained each of the eight embedding functions, the ensembled metric function is defined simply by the average over individual learners.
+![image](https://user-images.githubusercontent.com/67121114/163341765-814145cf-aab1-4532-8b66-c1872376297b.png)
+
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/67121114/162010417-db245353-162e-4ffc-9fc8-c2518c442bf4.png" />
@@ -59,4 +63,9 @@ __elaborate on loss function and feature extractors__
 
 ## Experiment
 _elaborate on python code_
+
+## And what did we find?
+| Default Header | Left Align | Right Align | Center Align |
+| -------------- | :--------- | ----------: | :----------: |
+
 ## Conclusion
