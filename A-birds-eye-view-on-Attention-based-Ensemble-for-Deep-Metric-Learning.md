@@ -37,15 +37,16 @@ In classifying the difference between a cow and a bird, it is intuitive to think
 
 Finally, for each of the individual metric learners, an Attention-based architecture is used. Each of the individual embedding functions will be called a learner. In the implementation to follow, we will be using 8 different learners for our attention-based ensemble, which the authors refer to as ABE-8. An example of ABE-3, using only three heads instead of eight, can be found in the figure below.
 
-After having trained each of the eight embedding functions, the ensembled metric function is defined simply by the average over individual learners.
-![image](https://user-images.githubusercontent.com/67121114/163341765-814145cf-aab1-4532-8b66-c1872376297b.png)
-
-
 <p align="center">
   <img src="https://user-images.githubusercontent.com/67121114/162010417-db245353-162e-4ffc-9fc8-c2518c442bf4.png" />
 </p>
 
-As you can see, the architecture also uses two shared parameter layers S and G. These two layers are referred to as the Spatial feature extractor and the Global feature embedding function. _Elaborate on workings of S() and G()_
+After having trained each of the eight embedding functions, the ensembled metric function is defined simply by the average over individual learners.
+![image](https://user-images.githubusercontent.com/67121114/163341765-814145cf-aab1-4532-8b66-c1872376297b.png)
+
+In paper, the authors split the embedding function f() up into two different functions s() and g(). Instead of one embedding function mapping from X → Y
+We define a spatial feature extractor s: X → Z and a global feature extractor Z → Y. The combined embedding function, which can be seen in similair fashion as f(), will be denoted b(). This embedding function will now be b(m) = g(s(x)), which would still be a mapping from X → Y. The thought behind splitting up the embedding function into two parts, is that we can now look at a way to implement the method of multiple learners, as we discussed earlier on. For instance, we can choose multiple embedding functions b_m(s) by either taking different global embedding functions g_m(x) with the same spatial embedding function, resulting in embedding functions b_m(x) = g_m(s(x)), or we can choose to take different spatial embedding functions s_m(x) with the same global embedding function, resulting in embedding functions b_m(x) = g(s_m(x)). If we focus on the latter case, we would like each s_m to attend to another diverse aspect of the data x in X 
+
 
 ### How about loss?
 Now that we have defined a way to embed our images to a feature vector and calculate the metric distance between two vectors, it is time to define a loss function
