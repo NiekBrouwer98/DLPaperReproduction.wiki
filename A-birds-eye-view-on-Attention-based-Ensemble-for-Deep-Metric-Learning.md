@@ -93,14 +93,20 @@ it is time to take a look at the loss function. The used loss criterion is the s
 Where the first part sums over the performance of each individual learning, and the second part equals the regularizing term.
 
 ## Experiment
-The architecture is based on the GoogLenet network. This architecture uses Inception modules which leverage feature detection at different scales through convolutions with different filters and reduced the computational cost of training an extensive network through dimensional reduction. The architecture was changed by introducing eight attention modules which all share a set of these inception layers (inception 4a to inception 4e). 
+Since pairs were constructed from the training dataset, the input sample size increased enormously. Due to computability limitations, it was not possible to train on the entire training set. Therefore it was decided to train on 5% of the data for 10 epochs. After each training epoch, the model was evaluated on a validation set with a similar size.
+
 
 ### Preprocessing
 For preprocessing all training and testing images are scaled such that their longer side is 256, keeping the aspect ratio fixed, and padding the shorter side to get 256x256 images. During training, we used a random crop of 224x224. During testing, we use a center crop. 
 For sampling mini-batches we first randomly sample 16 images and then add positive pairs for the first 8 images and negative pairs for the last 8 images, thus making the mini-batch size 32. In the paper of Kim et al., they use a mini-batch size of 64 but due to GPU memory limitations, we chose to use a mini-batch size of 32.
 
 ### GoogLeNet
-_elaborate on python code_
+The architecture is based on the GoogLenet network. This architecture uses Inception modules that leverage feature detection at different scales through convolutions with different filters and reduced the computational cost of training an extensive network through dimensional reduction. The architecture was changed by introducing eight attention modules that all share a set of these inception layers (inception 4a to inception 4e). 
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/67121114/163378007-dff4380d-6beb-42fc-82d8-aea6953734c2.png" />
+</p>
+
 
 
 
