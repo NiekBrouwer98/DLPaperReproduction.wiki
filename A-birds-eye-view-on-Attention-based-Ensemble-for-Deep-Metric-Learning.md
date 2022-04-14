@@ -58,7 +58,9 @@ The thought behind splitting up the embedding function into multiple parts is th
 
 Now we are comfortable with splitting up embedding functions, let's see how the authors split up their embedding functions. The authors choose to introduce another embedding function a: Z → Z. The authors refer to this module as the attention module and made it each learner's unique module. This results in the final combined embedding function b_m being equal to
 
-![image](https://user-images.githubusercontent.com/67121114/163363397-8d6c9995-eb08-4892-9375-4aaf94786405.png)
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/67121114/163363397-8d6c9995-eb08-4892-9375-4aaf94786405.png" />
+</p>
 
 ### How about loss?
 Now that we have defined a feature embedding function for each individual learner, namely 
@@ -70,7 +72,7 @@ Now that we have defined a feature embedding function for each individual learne
 and a way to combine the individual embedding functions to come to a combined metric (where we can can replace f_m by b_m), namely
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/67121114/163363397-8d6c9995-eb08-4892-9375-4aaf94786405.png" />
+  <img src="https://user-images.githubusercontent.com/67121114/163341765-814145cf-aab1-4532-8b66-c1872376297b.png" />
 </p>
 
 
