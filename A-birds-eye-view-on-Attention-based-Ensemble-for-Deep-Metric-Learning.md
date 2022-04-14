@@ -65,7 +65,14 @@ __elaborate on loss function and feature extractors__
 _elaborate on python code_
 
 ## And what did we find?
-| Default Header | Left Align | Right Align | Center Align |
+The original authors of the paper managed to obtain the following scores 
+
+| Recall@1 | Recall@2 | Recall@4 | Recall@8 |
 | -------------- | :--------- | ----------: | :----------: |
+
+We on the other hand, obtained the following scores
+
+| Recall@1 | Recall@2 | Recall@4 | Recall@8 |
+| 0.3694 | :0.4072 | 0.4556: | :0.5128: |
 
 ## Conclusion
